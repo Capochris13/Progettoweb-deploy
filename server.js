@@ -19,14 +19,10 @@ const server=http.createServer(app);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-app.use(express.static(path.join(__dirname, "dist")));
 
-app.get("*",(req, res)=>{
-    res.sendFile(path.join(__dirname, "dist", "index.html"));
-});
 
 app.use(cors({
-    origin: "http://localhost:5173",  // non '*'
+    origin: true,
     credentials: true
 }));
 
@@ -37,9 +33,15 @@ app.use("/api", authRouter);
 
 const io=new Server(server, {
     cors:{
-        origin:"http://localhost:5173",
+        origin:true,
         credentials: true
     },
+});
+
+app.use(express.static(path.join(__dirname, "dist")));
+
+app.get("*",(req, res)=>{
+    res.sendFile(path.join(__dirname, "dist", "index.html"));
 });
 
 io.on("connection", (socket)=>{
